@@ -1,0 +1,12 @@
+[Unit]
+Description=PFT Validator iptables rules
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/pft-iptables.sh
+
+[Install]
+WantedBy=multi-user.target
